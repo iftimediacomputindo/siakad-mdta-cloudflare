@@ -1642,7 +1642,7 @@
                 <i class="ph-fill ph-user-check text-lg"></i>
               </div>
             </div>
-            <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">${kpi.persentase_hadir || 100}%</div>
+            <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">${kpi.persentase_hadir ?? 0}%</div>
             <div class="text-[11px] text-[var(--text-muted)] mt-1">
               S:${charts.absensi_breakdown?.S || 0} &bull; I:${charts.absensi_breakdown?.I || 0} &bull; A:${charts.absensi_breakdown?.A || 0}
             </div>
