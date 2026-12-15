@@ -1981,11 +1981,24 @@
 
   function hydrateSvgIcons(root = document) {
     if (!root || !root.querySelectorAll) return;
-    root.querySelectorAll('i.ph, i.ph-fill').forEach(el => {
+    const targets = [];
+    if (root.nodeType === 1 && root.matches && root.matches('i.ph, i.ph-fill')) {
+      targets.push(root);
+    }
+    root.querySelectorAll('i.ph, i.ph-fill').forEach(el => targets.push(el));
+    const uniqueTargets = Array.from(new Set(targets));
+    uniqueTargets.forEach(el => {
       const clsList = Array.from(el.classList);
-      const iconName = clsList.find(c => PH_SVG_PATHS[c]) || clsList.find(c => c.startsWith('ph-') && c !== 'ph-fill');
+      const iconName = clsList.find(c => PH_SVG_PATHS[c]) || clsList.find(c => c.startsWith('ph-') && c !== 'ph-fill') || '';
       const pathData = PH_SVG_PATHS[iconName] || '<circle cx="12" cy="12" r="7"/>';
       const isFill = el.classList.contains('ph-fill');
+      const prevIcon = el.getAttribute('data-hydrated-icon');
+      const prevFill = el.getAttribute('data-hydrated-fill');
+      if (prevIcon === iconName && prevFill === String(isFill) && el.querySelector('svg')) {
+        return;
+      }
+      el.setAttribute('data-hydrated-icon', iconName);
+      el.setAttribute('data-hydrated-fill', String(isFill));
       el.innerHTML = `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="${isFill ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${pathData}</svg>`;
     });
   }
@@ -1999,14 +2012,28 @@
     hydrateSvgIcons(document);
   }
 
+  let _iconHydrateQueued = false;
+  const _pendingIconRoots = new Set();
+  function queueHydrateIcons(root) {
+    _pendingIconRoots.add(root || document);
+    if (_iconHydrateQueued) return;
+    _iconHydrateQueued = true;
+    requestAnimationFrame(() => {
+      _iconHydrateQueued = false;
+      const roots = Array.from(_pendingIconRoots);
+      _pendingIconRoots.clear();
+      roots.forEach(r => hydrateSvgIcons(r));
+    });
+  }
+
   const _iconObserver = new MutationObserver(mutations => {
     for (const m of mutations) {
       for (const node of m.addedNodes) {
         if (node.nodeType === 1) {
-          if (node.matches && (node.matches('i.ph, i.ph-fill'))) {
-            hydrateSvgIcons(node.parentNode || document);
+          if (node.matches && node.matches('i.ph, i.ph-fill')) {
+            queueHydrateIcons(node);
           } else if (node.querySelectorAll) {
-            hydrateSvgIcons(node);
+            queueHydrateIcons(node);
           }
         }
       }
@@ -2418,6 +2445,7 @@ window.addEventListener('DOMContentLoaded', initApp);
     const willShowPassword = input.type === 'password';
     input.type = willShowPassword ? 'text' : 'password';
     icon.className = willShowPassword ? 'ph ph-eye-slash' : 'ph ph-eye';
+    hydrateSvgIcons(icon);
     button.setAttribute(
       'aria-label',
       willShowPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'
