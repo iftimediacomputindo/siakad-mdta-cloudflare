@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "SIAKAD MDTA — Sistem Informasi Akademik Madrasah Diniyah",
+  "short_name": "SIAKAD MDTA",
+  "description": "Aplikasi Manajemen Akademik, Presensi, Penilaian, Keuangan dan Buku Rapor MDTA.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#064E3B",
+  "theme_color": "#064E3B",
+  "lang": "id-ID",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
