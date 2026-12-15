@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#064E3B">
   <meta name="description" content="Sistem Informasi Akademik Madrasah Diniyah Takmiliyah Awaliyah.">
   <link rel="manifest" href="/manifest">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M32%207C26.5%2013.2%2018%2018.4%2018%2027.5V54H46V27.5C46%2018.4%2037.5%2013.2%2032%207Z%22%20stroke%3D%22%23FBBF24%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M27%2054V39C27%2036.2%2029.2%2034%2032%2034C34.8%2034%2037%2036.2%2037%2039V54%22%20stroke%3D%22%23FBBF24%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M12%2031C12%2026.8%2015.2%2023.6%2018%2022V54H12V31Z%22%20stroke%3D%22%2334D399%22%20stroke-width%3D%222.8%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M52%2031C52%2026.8%2048.8%2023.6%2046%2022V54H52V31Z%22%20stroke%3D%22%2334D399%22%20stroke-width%3D%222.8%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M32%203V7%22%20stroke%3D%22%23FBBF24%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%20%3Cpath%20d%3D%22M32%206L36.5%2015.2L46.8%2016.7L39.4%2023.9L41.1%2034.1L32%2029.3L22.9%2034.1L24.6%2023.9L17.2%2016.7L27.5%2015.2L32%206Z%22%20fill%3D%22%23FBBF24%22%20fill-opacity%3D%220.22%22%20stroke%3D%22%23FBBF24%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cpath%20d%3D%22M12%2040C18%2037.5%2025.5%2038%2032%2042.5C38.5%2038%2046%2037.5%2052%2040V55C46%2052.5%2038.5%2053%2032%2057.5C25.5%2053%2018%2052.5%2012%2055V40Z%22%20fill%3D%22%2310B981%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%2334D399%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cpath%20d%3D%22M32%2042.5V57.5%22%20stroke%3D%22%23FBBF24%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%20%3Cpath%20d%3D%22M17%2044.5H27M17%2049H27M37%2044.5H47M37%2049H47%22%20stroke%3D%22%23FDE68A%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22/%3E%20%3C/svg%3E" type="image/svg+xml">
   <title>SIAKAD MDTA — Sistem Informasi Akademik Madrasah Diniyah</title>
   <!-- Runtime styling dependencies used by the existing application markup -->
 
@@ -1350,7 +1350,43 @@
   vertical-align: middle;
 }
 
-  </style>
+  
+i.ph[data-hydrated-icon]::before, i.ph[data-hydrated-icon]::after,
+i.ph-fill[data-hydrated-icon]::before, i.ph-fill[data-hydrated-icon]::after {
+  content: none !important;
+  display: none !important;
+}
+i.ph[data-hydrated-icon] svg, i.ph-fill[data-hydrated-icon] svg {
+  width: 1em;
+  height: 1em;
+  display: block;
+}
+
+button[onclick*="toggleDarkMode"] {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 12px;
+}
+.theme-toggle-icon {
+  width: 20px;
+  height: 20px;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0;
+}
+.theme-toggle-icon svg {
+  width: 20px !important;
+  height: 20px !important;
+  display: block !important;
+}
+
+</style>
 </head>
 <body>
   <!-- ROOT VIEWPORT APPLICATION -->
@@ -1557,7 +1593,7 @@
 
   function brandLogoMarkup(classes = 'w-10 h-10') {
     const url = getBrandLogoUrl();
-    const fallback = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M32%207C26.5%2013.2%2018%2018.4%2018%2027.5V54H46V27.5C46%2018.4%2037.5%2013.2%2032%207Z%22%20stroke%3D%22%23FBBF24%22%20stroke-width%3D%223.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M27%2054V39C27%2036.2%2029.2%2034%2032%2034C34.8%2034%2037%2036.2%2037%2039V54%22%20stroke%3D%22%23FBBF24%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M12%2031C12%2026.8%2015.2%2023.6%2018%2022V54H12V31Z%22%20stroke%3D%22%2334D399%22%20stroke-width%3D%222.8%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M52%2031C52%2026.8%2048.8%2023.6%2046%2022V54H52V31Z%22%20stroke%3D%22%2334D399%22%20stroke-width%3D%222.8%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M32%203V7%22%20stroke%3D%22%23FBBF24%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E';
+    const fallback = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%3E%20%3Cpath%20d%3D%22M32%206L36.5%2015.2L46.8%2016.7L39.4%2023.9L41.1%2034.1L32%2029.3L22.9%2034.1L24.6%2023.9L17.2%2016.7L27.5%2015.2L32%206Z%22%20fill%3D%22%23FBBF24%22%20fill-opacity%3D%220.22%22%20stroke%3D%22%23FBBF24%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cpath%20d%3D%22M12%2040C18%2037.5%2025.5%2038%2032%2042.5C38.5%2038%2046%2037.5%2052%2040V55C46%2052.5%2038.5%2053%2032%2057.5C25.5%2053%2018%2052.5%2012%2055V40Z%22%20fill%3D%22%2310B981%22%20fill-opacity%3D%220.16%22%20stroke%3D%22%2334D399%22%20stroke-width%3D%222.6%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cpath%20d%3D%22M32%2042.5V57.5%22%20stroke%3D%22%23FBBF24%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22/%3E%20%3Cpath%20d%3D%22M17%2044.5H27M17%2049H27M37%2044.5H47M37%2049H47%22%20stroke%3D%22%23FDE68A%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20opacity%3D%220.85%22/%3E%20%3C/svg%3E';
     const src = url || fallback;
     return `<img src="${escapeHtml(src)}" alt="Logo ${escapeHtml(AppState.madrasah?.nama_madrasah || 'Madrasah')}" class="${classes} object-contain brand-logo" data-brand-logo decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fallback}'">`;
   }
@@ -1992,6 +2028,30 @@
       const iconName = clsList.find(c => PH_SVG_PATHS[c]) || clsList.find(c => c.startsWith('ph-') && c !== 'ph-fill') || '';
       const pathData = PH_SVG_PATHS[iconName] || '<circle cx="12" cy="12" r="7"/>';
       const isFill = el.classList.contains('ph-fill');
+      const existingSvg = el.querySelector(':scope > svg');
+      if (existingSvg && el.getAttribute('data-hydrated-icon') === iconName && el.getAttribute('data-hydrated-fill') === String(isFill)) {
+        return;
+      }
+      el.setAttribute('data-hydrated-icon', iconName);
+      el.setAttribute('data-hydrated-fill', String(isFill));
+      el.innerHTML = `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="${isFill ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${pathData}</svg>`;
+    });
+  }
+
+  function hydrateSvgIcons(root = document) {
+    if (!root || !root.querySelectorAll) return;
+
+    const targets = [];
+    if (root.nodeType === 1 && root.matches && root.matches('i.ph, i.ph-fill')) {
+      targets.push(root);
+    }
+    root.querySelectorAll('i.ph, i.ph-fill').forEach(el => targets.push(el));
+    const uniqueTargets = Array.from(new Set(targets));
+    uniqueTargets.forEach(el => {
+      const clsList = Array.from(el.classList);
+      const iconName = clsList.find(c => PH_SVG_PATHS[c]) || clsList.find(c => c.startsWith('ph-') && c !== 'ph-fill') || '';
+      const pathData = PH_SVG_PATHS[iconName] || '<circle cx="12" cy="12" r="7"/>';
+      const isFill = el.classList.contains('ph-fill');
       const prevIcon = el.getAttribute('data-hydrated-icon');
       const prevFill = el.getAttribute('data-hydrated-fill');
       if (prevIcon === iconName && prevFill === String(isFill) && el.querySelector('svg')) {
@@ -2004,12 +2064,19 @@
   }
 
   function updateThemeIcons() {
+    const sunSvg = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+    const moonSvg = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
     document.querySelectorAll('.theme-toggle-icon').forEach(el => {
-      el.className = AppState.darkMode
-        ? 'ph ph-sun text-lg text-amber-400 theme-toggle-icon'
-        : 'ph ph-moon text-lg text-emerald-700 theme-toggle-icon';
+      if (AppState.darkMode) {
+        el.className = 'ph ph-sun text-lg text-amber-400 theme-toggle-icon';
+        el.setAttribute('data-hydrated-icon', 'ph-sun');
+        el.innerHTML = sunSvg;
+      } else {
+        el.className = 'ph ph-moon text-lg text-amber-300 theme-toggle-icon';
+        el.setAttribute('data-hydrated-icon', 'ph-moon');
+        el.innerHTML = moonSvg;
+      }
     });
-    hydrateSvgIcons(document);
   }
 
   let _iconHydrateQueued = false;
