@@ -1,3 +1,6 @@
 name = "siakad-mdta"
 pages_build_output_dir = "./dist"
 compatibility_date = "2026-12-01"
+
+[vars]
+GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycby6sc_7uDjo43r6Kmwx3epf4NClWAADSN0fsU2KwLF_3Y-Ddg9wePuD_F8SH1E1IaRB/exec"
